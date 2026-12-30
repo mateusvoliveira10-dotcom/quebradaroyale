@@ -323,27 +323,6 @@ export function addFootballField(b: WorldBuilder, cx: number, cz: number, length
   b.contactShadow(cx, bz, 10, 1.6, 0);
 }
 
-// ------------------------------------------------------------------ céu
-
-/** Nuvens cartoon: aglomerados de esferas achatadas no céu. */
-export function addClouds(b: WorldBuilder, rng: Rng, count: number): void {
-  for (let i = 0; i < count; i++) {
-    const angle = rng.range(0, Math.PI * 2);
-    const dist = rng.range(120, 320);
-    const cx = Math.cos(angle) * dist;
-    const cz = Math.sin(angle) * dist;
-    const cy = rng.range(70, 120);
-    const puffs = rng.int(4, 7);
-    for (let p = 0; p < puffs; p++) {
-      const s = rng.range(12, 26);
-      const sphere = MeshBuilder.CreateSphere('cloud', { diameter: s, segments: 10 }, b.scene);
-      sphere.position.set(cx + rng.range(-18, 18), cy + rng.range(-2, 4), cz + rng.range(-10, 10));
-      sphere.scaling.y = 0.5;
-      b.addMesh(sphere, b.mats.cloud);
-    }
-  }
-}
-
 /**
  * UV de uma casinha de fundo na célula `cell` do atlas 4 x 4 (Materials.bgAtlas): faces
  * laterais com a fachada inteira; topo e fundo só na faixa de concreto (laje). Margem de

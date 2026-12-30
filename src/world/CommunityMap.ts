@@ -8,7 +8,6 @@ import { buildIsland } from './builders/Island';
 import { OUTER_POIS, Terrain } from './Terrain';
 import {
   addCar,
-  addClouds,
   addDumpster,
   addFootballField,
   addVehicle,
@@ -239,7 +238,7 @@ export function buildCommunityMap(b: WorldBuilder): CommunityMapResult {
 
   buildPolesAndWires(b, rng, streetHouses);
   buildStreetLife(b, rng, lootSpots);
-  addClouds(b, rng, 22);
+  // As nuvens agora são do céu procedural (gfx/Shared): as de esferas viravam bolhas brilhantes.
   // O anel externo da ilha (áreas com nome, árvores, mar) substitui os morros de fundo e o
   // bairro cenográfico de fora do muro.
   const island = buildIsland(b, terrain);

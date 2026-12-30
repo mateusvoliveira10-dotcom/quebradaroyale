@@ -1,6 +1,7 @@
 import { Color3, Material, MeshBuilder, StandardMaterial, Vector3 } from '@babylonjs/core';
 import { Rng } from '../../utils/random';
 import { LAKES, OUTER_POIS, POOLS, Pool, Terrain } from '../Terrain';
+import { WaterSurfaces } from '../gfx/WaterSurface';
 import { addWater, boxWater } from '../Water';
 import { WorldBuilder } from '../WorldBuilder';
 import { addHipRoof, buildCasa, CasaResult, CasaSpec, CasaStyle, Lado, rebocoLimpo } from './Casa';
@@ -44,7 +45,7 @@ interface Ctx {
   /** Madeira de construção (não some de longe como a dos móveis) e a tábua vermelha do celeiro. */
   tabua: StandardMaterial;
   tabuaVermelha: StandardMaterial;
-  agua: StandardMaterial;
+  agua: Material;
 }
 
 const poi = (name: string) => OUTER_POIS.find((p) => p.name === name)!;
@@ -54,14 +55,7 @@ export function buildRegioes(b: WorldBuilder, t: Terrain): RegioesResult {
   const tabua = hq.madeira.clone('tabua_construcao');
   const tabuaVermelha = hq.madeira.clone('tabua_celeiro');
   tabuaVermelha.diffuseColor = Color3.FromHexString('#b0553c');
-  const agua = new StandardMaterial('piscina_agua', b.scene);
-  agua.diffuseColor = Color3.FromHexString('#58c8e8');
-  agua.emissiveColor = Color3.FromHexString('#12506a');
-  agua.specularColor = new Color3(1, 1, 1);
-  agua.specularPower = 120;
-  agua.alpha = 0.62;
-  agua.backFaceCulling = false;
-  agua.metadata = { castShadow: false };
+  const agua = WaterSurfaces.for(b.scene).material('piscina_agua', { deep: [0.02, 0.3, 0.48], shallow: [0.10, 0.58, 0.72], chop: 0.4, depth: 1.4 });
   const c: Ctx = { b, rng: new Rng(424242), t, out: { loot: [], blocked: [], used: [], houses: 0, doors: 0, pools: 0 }, tabua, tabuaVermelha, agua };
   buildJardim(c);
   buildCondominio(c);

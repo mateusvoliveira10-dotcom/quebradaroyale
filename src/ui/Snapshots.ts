@@ -54,6 +54,9 @@ export async function renderMapTopDown(engine: Engine, scene: Scene, half: numbe
   }
 }
 
+/** Curva que clareia os tons escuros das fotos (0 e 255 não mudam). */
+const LIFT = Uint8Array.from({ length: 256 }, (_, v) => Math.round(255 * (v / 255) ** 0.7));
+
 /**
  * Foto fora da tela com a câmera dada. Faz o mesmo que o CreateScreenshotUsingRenderTarget
  * do Babylon, com uma diferença importante: o Babylon troca a largura/altura da tela pelas
@@ -98,6 +101,9 @@ async function shootToDataUrl(engine: Engine, scene: Scene, cam: Camera, width: 
     }
     const data = await tex.readPixels(undefined, undefined, undefined, false);
     if (!data) throw new Error('foto sem dados');
+    // A foto sai sem o tom de cinema da tela, com a sombra quase preta: clareia os tons escuros.
+    const px = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+    for (let i = 0; i < px.length; i++) if ((i & 3) !== 3) px[i] = LIFT[px[i]];
     return await DumpTools.DumpDataAsync(width, height, data, 'image/jpeg', undefined, true, false, 0.9);
   } finally {
     tex.dispose();

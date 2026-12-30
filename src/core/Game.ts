@@ -35,6 +35,7 @@ import { noWeaponIntent, WeaponIntent, WeaponSystem } from '../weapons/WeaponSys
 import { buildGalpao, GalpaoInfo } from '../world/builders/Galpao';
 import { buildCommunityMap, CommunityMapResult } from '../world/CommunityMap';
 import { Environment } from '../world/Environment';
+import { installSurfaceEffects } from '../world/gfx/SurfacePlugin';
 import { Materials } from '../world/Materials';
 import { StaticBatcher } from '../world/StaticBatcher';
 import { WorldAssets } from '../world/WorldAssets';
@@ -115,6 +116,8 @@ export class Game {
     progress(0.3, 'Carregando comunidade…', 0.7);
     const engine = new Engine(canvas, true, { stencil: true, preserveDrawingBuffer: false }, false);
     const scene = new Scene(engine);
+    // Antes de qualquer material: ruído, relevo, rugosidade, pele e contorno entram em todos.
+    installSurfaceEffects();
     // Ordem dos opacos: corpo dos personagens depois das roupas e o cabelo depois do corpo.
     // O contorno de 6 mm do corpo é pintado antes dele; o cabelo, que na borda fica a 1,5 mm
     // da pele, precisa vir depois, senão ganha uma faixa do contorno por cima. As roupas

@@ -307,6 +307,11 @@ export class Terrain {
     return h;
   }
 
+  /** A grade de alturas inteira (de -extent a +extent), para o shader da água. */
+  field(): { data: Float32Array; size: number } {
+    return { data: this.h, size: N };
+  }
+
   /** Altura do terreno em (x, z), interpolada na grade. */
   height(x: number, z: number): number {
     const fx = (x + EXTENT) / STEP;

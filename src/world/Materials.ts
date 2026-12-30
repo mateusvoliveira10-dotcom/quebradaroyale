@@ -52,7 +52,6 @@ export class Materials {
   readonly roadWhite: StandardMaterial;
   readonly white: StandardMaterial;
   readonly muro: StandardMaterial;
-  readonly cloud: StandardMaterial;
   readonly corrugated: StandardMaterial;
   readonly steelDoor: StandardMaterial;
   readonly metal: StandardMaterial;
@@ -222,8 +221,6 @@ export class Materials {
     this.roadWhite = this.make('roadWhite', '#eeeeea', { castShadow: false, emissive: 0.15, tex: noiseTex });
     this.white = this.make('white', '#f1eee6', { tex: noiseTex });
     this.muro = this.make('muro', '#e3dccb', { tex: wallTex });
-    this.cloud = this.make('cloud', '#ffffff', { castShadow: false, emissive: 0.7 });
-    this.cloud.fogEnabled = false;
     this.corrugated = this.make('corrugated', '#ffffff', { tex: corrugatedTex });
     this.steelDoor = this.make('steelDoor', '#ffffff', { tex: steelTex, spec: 0.3 });
     // Superfícies que eram cor lisa: metal escovado com riscos e sujeira, plástico com

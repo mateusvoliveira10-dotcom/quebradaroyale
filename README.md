@@ -498,11 +498,38 @@ src/
 │                 · GarmentAsset.ts (roupas 3D: camisas, partes de baixo, calçados)
 ├── ui/           Hud · Menu (lobby) · ModeArt (ilustrações dos modos) · Overlays · Minimap
 ├── weapons/      armas, efeitos, alvos de estande (PopTarget)
-└── world/        mapa da comunidade, galpão de treino, materiais, ambiente
+└── world/        mapa da comunidade, galpão de treino, materiais, ambiente · gfx/ (efeitos gráficos)
 ```
 
 Fora de `src/`: `public/` (logo e modelos servidos como estão), `art/` (arte-fonte e
 intermediários do Blender, não vão para o build) e `tools/` (scripts do Blender e visualizador GLB).
+
+## Efeitos gráficos (12 efeitos)
+
+O jogo é limitado pela CPU (milhares de malhas), então os efeitos vivem nos shaders e no
+pós-processamento: a cena não é desenhada de novo, exceto no espelho da água.
+
+| Efeito | Onde |
+| --- | --- |
+| Ruído procedural | manchas e grão das superfícies, céu e nuvens (`gfx/Shared.ts`) |
+| Normal mapping | mapas existentes + relevo tirado da própria textura (`gfx/SurfacePlugin.ts`) |
+| Mapa de rugosidade | brilho varia por pixel no `SurfacePlugin` |
+| Oclusão ambiente | frestas da textura + SSAO em meia resolução (`gfx/Atmosphere.ts`) |
+| Sombras suaves do sol | PCSS: a borda abre com a distância (`Environment.ts`) |
+| Subsurface scattering | pele e folhas deixam a luz passar (`SurfacePlugin`) |
+| Reflexo planar | mar, lagoas, rio e piscinas (`gfx/WaterSurface.ts`), a menos de 70 m, só na Alta |
+| Cáusticas | no fundo da água (`WaterSurface`) |
+| Contorno Fresnel | personagens e água |
+| Névoa volumétrica | raios de sol cortados pela sombra (`Atmosphere`) |
+| Bloom | só o que emite luz: lâmpadas, sirenes, tiro, loot, sol |
+| ACES | tom de cinema no fim da cadeia (`Environment.ts`) |
+
+- **Qualidade:** Alta liga tudo; Média tira o espelho e o relevo gerado, com menos amostras; Baixa
+  desliga os efeitos. Trocar de nível recompila os shaders e pode travar alguns segundos.
+- **Alfa da cena:** com os efeitos ligados, os materiais opacos gravam `2 + distância` no alfa, que o
+  SSAO e a névoa leem como profundidade.
+- **Sombras invisíveis:** a luz ambiente era tão forte que a área na sombra chegava quase ao mesmo
+  brilho da área no sol. Ao mexer em `hemi.intensity`, confira a sombra dos postes no asfalto.
 
 ## Notas técnicas
 
